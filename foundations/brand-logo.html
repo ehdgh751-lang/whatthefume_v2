@@ -1,0 +1,27 @@
+<!-- @dsCard group="Brand" viewport="700x220" name="Logo system" subtitle="Wordmark · WTF monogram · speech-bubble mark" -->
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8" />
+<link rel="stylesheet" href="../styles.css" />
+<style>
+  body { margin: 0; background: var(--wtf-bg); padding: 22px 26px; }
+  .wm { background:#ffffff; border:1px solid var(--wtf-border); border-radius:var(--wtf-radius-md); padding:22px 26px; }
+  .wm img { display:block; width:100%; max-width:420px; height:auto; margin:0 auto; }
+  .marks { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:16px; }
+  .cell { border-radius:var(--wtf-radius-md); display:flex; align-items:center; justify-content:center; gap:20px; padding:18px; height:120px; box-sizing:border-box; }
+  .paper { background:#ffffff; border:1px solid var(--wtf-border); }
+  .wine { background:var(--wtf-bg-wine); }
+  .cell img { height:84px; width:auto; }
+</style></head>
+<body>
+  <div class="wm"><img src="../assets/logos/wtf-wordmark-wine.png" alt="WHAT THE FUME wordmark" /></div>
+  <div class="marks">
+    <div class="cell paper">
+      <img src="../assets/logos/wtf-monogram-wine.png" alt="WTF monogram, wine" />
+      <img src="../assets/logos/wtf-bubble-wine.png" alt="WTF speech-bubble mark, wine" />
+    </div>
+    <div class="cell wine">
+      <img src="../assets/logos/wtf-monogram-white.png" alt="WTF monogram, white" />
+      <img src="../assets/logos/wtf-bubble-white.png" alt="WTF speech-bubble mark, white" />
+    </div>
+  </div>
+</body></html>

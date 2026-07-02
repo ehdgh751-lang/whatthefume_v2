@@ -1,0 +1,37 @@
+<!-- @dsCard group="Colors" viewport="700x160" name="Slate (legacy) & Functional" subtitle="Slate = legacy, not a brand accent · success/warning/danger/info" -->
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8" />
+<link rel="stylesheet" href="../styles.css" />
+<style>
+  body { margin: 0; background: var(--wtf-bg); padding: 20px; display:flex; flex-direction:column; gap:14px; }
+  .row { display: grid; grid-template-columns: repeat(8, 1fr); gap: 8px; }
+  .sw { height: 52px; border-radius: var(--wtf-radius-sm); display:flex; align-items:flex-end; padding:6px; border:1px solid var(--wtf-hairline); }
+  .n { font-family: var(--wtf-font-mono); font-size: 9px; letter-spacing:.04em; }
+  .cap { font-family: var(--wtf-font-mono); font-size:9px; letter-spacing:.14em; text-transform:uppercase; color:var(--wtf-text-muted); }
+  .strike { position:relative; }
+  .strike::after { content:""; position:absolute; inset:0; background:repeating-linear-gradient(135deg, transparent 0 6px, rgba(22,19,16,.10) 6px 7px); border-radius:var(--wtf-radius-sm); pointer-events:none; }
+</style></head>
+<body>
+  <div class="cap">Slate — legacy · NOT used (brand has no accent color)</div>
+  <div class="row strike">
+    <div class="sw" style="background:#dde4ea;color:#2b3641"><span class="n">100</span></div>
+    <div class="sw" style="background:#c3d0da;color:#2b3641"><span class="n">200</span></div>
+    <div class="sw" style="background:#b8c4ce;color:#2b3641"><span class="n">300</span></div>
+    <div class="sw" style="background:#7d92a8;color:#fff"><span class="n">500</span></div>
+    <div class="sw" style="background:#4f6072;color:#fff"><span class="n">700</span></div>
+    <div class="sw" style="background:#2b3641;color:#fff"><span class="n">900</span></div>
+    <div class="sw" style="background:transparent;border:none"></div>
+    <div class="sw" style="background:transparent;border:none"></div>
+  </div>
+  <div class="cap">Functional</div>
+  <div class="row">
+    <div class="sw" style="background:#5e7a5a;color:#fff"><span class="n">success</span></div>
+    <div class="sw" style="background:#dde6da;color:#3a4a37"><span class="n">soft</span></div>
+    <div class="sw" style="background:#b8862f;color:#fff"><span class="n">warning</span></div>
+    <div class="sw" style="background:#f0e3c6;color:#6b5316"><span class="n">soft</span></div>
+    <div class="sw" style="background:#c0352b;color:#fff"><span class="n">danger</span></div>
+    <div class="sw" style="background:#f4d6d2;color:#7a231c"><span class="n">soft</span></div>
+    <div class="sw" style="background:#3e6075;color:#fff"><span class="n">info</span></div>
+    <div class="sw" style="background:#d4e0e6;color:#274355"><span class="n">soft</span></div>
+  </div>
+</body></html>

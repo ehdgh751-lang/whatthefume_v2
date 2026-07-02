@@ -1,0 +1,43 @@
+/* =====================================================================
+   WHAT THE FUME — fonts.css
+   OFFICIAL brand typefaces (owner-confirmed). All SELF-HOSTED from assets/fonts/.
+
+     · Main English      — DIN Condensed Bold   (display & labels)
+     · Secondary English — Forevs Medium         (editorial accent lines)
+     · Korean + body/UI  — SUIT  (primary)  +  Noto Sans KR  (fallback)
+
+   This file's @font-face closure declares every shipped font.
+   ===================================================================== */
+
+/* --- DIN Condensed Bold — MAIN English display & label face --- */
+@font-face {
+  font-family: "DIN Condensed Bold";
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  src: url("../assets/fonts/DIN-Condensed-Bold.ttf") format("truetype");
+}
+
+/* --- Forevs Medium — SECONDARY English editorial accent --- */
+@font-face {
+  font-family: "Forevs Medium";
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  src: url("../assets/fonts/Forevs-Medium.ttf") format("truetype");
+}
+
+/* --- SUIT — Korean + Latin workhorse (body / UI) --- */
+@font-face { font-family: "SUIT"; font-weight: 300; font-style: normal; font-display: swap; src: url("../assets/fonts/SUIT-Light.otf") format("opentype"); }
+@font-face { font-family: "SUIT"; font-weight: 400; font-style: normal; font-display: swap; src: url("../assets/fonts/SUIT-Regular.otf") format("opentype"); }
+@font-face { font-family: "SUIT"; font-weight: 500; font-style: normal; font-display: swap; src: url("../assets/fonts/SUIT-Medium.otf") format("opentype"); }
+@font-face { font-family: "SUIT"; font-weight: 600; font-style: normal; font-display: swap; src: url("../assets/fonts/SUIT-SemiBold.otf") format("opentype"); }
+@font-face { font-family: "SUIT"; font-weight: 700; font-style: normal; font-display: swap; src: url("../assets/fonts/SUIT-Bold.otf") format("opentype"); }
+@font-face { font-family: "SUIT"; font-weight: 900; font-style: normal; font-display: swap; src: url("../assets/fonts/SUIT-Heavy.otf") format("opentype"); }
+
+/* --- Noto Sans KR — Korean fallback / alt body --- */
+@font-face { font-family: "Noto Sans KR"; font-weight: 300; font-style: normal; font-display: swap; src: url("../assets/fonts/NotoSansKR-Light.otf") format("opentype"); }
+@font-face { font-family: "Noto Sans KR"; font-weight: 400; font-style: normal; font-display: swap; src: url("../assets/fonts/NotoSansKR-Regular.otf") format("opentype"); }
+@font-face { font-family: "Noto Sans KR"; font-weight: 500; font-style: normal; font-display: swap; src: url("../assets/fonts/NotoSansKR-Medium.otf") format("opentype"); }
+@font-face { font-family: "Noto Sans KR"; font-weight: 700; font-style: normal; font-display: swap; src: url("../assets/fonts/NotoSansKR-Bold.otf") format("opentype"); }
+@font-face { font-family: "Noto Sans KR"; font-weight: 900; font-style: normal; font-display: swap; src: url("../assets/fonts/NotoSansKR-Black.otf") format("opentype"); }

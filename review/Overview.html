@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>WHAT THE FUME · Design System — 정리 현황</title>
+<link rel="stylesheet" href="../styles.css" />
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--wtf-bg); color: var(--wtf-text); font-family: var(--wtf-font-sans); -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 40px 120px; }
+
+  /* masthead */
+  .mast { background: var(--wtf-bg-wine); color: var(--wtf-text-on-wine); margin: 0 0 56px; padding: 64px 0 56px; }
+  .mast .in { max-width: 1080px; margin: 0 auto; padding: 0 40px; }
+  .mast img { height: 40px; width: auto; margin-bottom: 30px; }
+  .mast .eyebrow { font-family: var(--wtf-font-mono); font-size: 13px; letter-spacing: .2em; text-transform: uppercase; color: var(--wtf-blush-200); }
+  .mast h1 { font-family: var(--wtf-font-secondary); font-weight: 500; font-size: 52px; line-height: 1.05; margin: 14px 0 0; max-width: 18ch; }
+  .mast .sub { font-family: var(--wtf-font-mono); font-size: 14px; letter-spacing: .16em; text-transform: uppercase; color: var(--wtf-blush-300); margin-top: 22px; }
+
+  /* section scaffold */
+  section { margin-top: 64px; }
+  .sh { display: flex; align-items: baseline; gap: 16px; border-bottom: 2px solid var(--wtf-text); padding-bottom: 10px; margin-bottom: 28px; }
+  .sh .no { font-family: var(--wtf-font-mono); font-size: 15px; letter-spacing: .1em; color: var(--wtf-wine-700); }
+  .sh h2 { font-family: var(--wtf-font-display); font-weight: 700; font-size: 34px; letter-spacing: .02em; text-transform: uppercase; margin: 0; }
+  .sh .kr { font-family: var(--wtf-font-sans); font-size: 14px; color: var(--wtf-text-muted); margin-left: auto; }
+
+  /* sources checklist */
+  .src { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 28px; }
+  .src li { list-style: none; display: flex; gap: 12px; align-items: flex-start; font-size: 15px; line-height: 1.5; padding: 12px 0; border-bottom: 1px solid var(--wtf-hairline); }
+  .src ul { margin: 0; padding: 0; }
+  .tick { color: var(--wtf-wine-700); font-family: var(--wtf-font-mono); font-weight: 700; flex: none; }
+  .src b { display: block; }
+  .src span { color: var(--wtf-text-secondary); font-size: 13.5px; }
+
+  /* color */
+  .colorrow { display: flex; gap: 20px; align-items: stretch; flex-wrap: wrap; }
+  .primary { background: var(--wtf-wine-700); color: #f7ece9; border-radius: var(--wtf-radius-lg); padding: 26px 28px; min-width: 260px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+  .primary .lab { font-family: var(--wtf-font-mono); font-size: 12px; letter-spacing: .16em; text-transform: uppercase; opacity: .85; }
+  .primary .hex { font-family: var(--wtf-font-mono); font-size: 30px; letter-spacing: .04em; margin-top: 40px; }
+  .primary .role { font-size: 13px; opacity: .8; margin-top: 4px; }
+  .neu { flex: 1.4; display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; border-radius: var(--wtf-radius-lg); overflow: hidden; border: 1px solid var(--wtf-hairline); }
+  .neu div { min-height: 118px; display: flex; align-items: flex-end; padding: 8px; font-family: var(--wtf-font-mono); font-size: 10px; letter-spacing: .05em; }
+  .note-line { font-size: 13.5px; color: var(--wtf-text-secondary); margin-top: 14px; }
+  .note-line b { color: var(--wtf-wine-700); }
+
+  /* type */
+  .typegrid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  .tcard { border: 1px solid var(--wtf-hairline); border-radius: var(--wtf-radius-lg); padding: 22px 24px; background: var(--wtf-bg-raised); }
+  .tcard .role { font-family: var(--wtf-font-mono); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--wtf-text-muted); }
+  .tcard .name { font-family: var(--wtf-font-mono); font-size: 12px; letter-spacing: .1em; color: var(--wtf-wine-700); margin-top: 3px; }
+  .spec-din { font-family: var(--wtf-font-display); font-weight: 700; font-size: 46px; text-transform: uppercase; letter-spacing: .015em; margin: 16px 0 0; line-height: .95; }
+  .spec-forevs { font-family: var(--wtf-font-secondary); font-weight: 500; font-size: 34px; margin: 16px 0 0; line-height: 1.1; }
+  .spec-suit { font-family: var(--wtf-font-sans); font-size: 20px; margin: 16px 0 6px; line-height: 1.5; }
+  .spec-suit .w { display: flex; gap: 14px; font-size: 12px; color: var(--wtf-text-muted); margin-top: 8px; }
+  .spec-label { font-family: var(--wtf-font-mono); font-size: 19px; text-transform: uppercase; letter-spacing: .14em; margin: 16px 0 0; }
+
+  /* logos */
+  .logos { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 16px; }
+  .lbox { border-radius: var(--wtf-radius-lg); display: flex; align-items: center; justify-content: center; padding: 26px; min-height: 130px; }
+  .lbox.paper { background: #f5f1ea; border: 1px solid var(--wtf-hairline); }
+  .lbox.wine { background: var(--wtf-bg-wine); }
+  .lbox img { max-height: 74px; max-width: 100%; width: auto; }
+  .lbox.big img { max-height: 52px; }
+  .lcap { font-family: var(--wtf-font-mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--wtf-text-muted); margin-top: 8px; text-align: center; }
+  .lcol { display: flex; flex-direction: column; }
+
+  /* products */
+  .lineband { font-family: var(--wtf-font-mono); font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--wtf-wine-700); margin: 26px 0 14px; display: flex; gap: 12px; align-items: baseline; }
+  .lineband .meta { color: var(--wtf-text-muted); letter-spacing: .06em; }
+  .prods { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .p { border: 1px solid var(--wtf-hairline); border-radius: var(--wtf-radius-lg); padding: 18px 20px; background: var(--wtf-bg-raised); }
+  .p .top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  .p .scene { font-family: var(--wtf-font-mono); font-weight: 700; font-size: 17px; text-transform: uppercase; letter-spacing: .04em; }
+  .p .price { font-family: var(--wtf-font-mono); font-size: 14px; color: var(--wtf-wine-700); white-space: nowrap; }
+  .p .kr { font-size: 13px; color: var(--wtf-text-muted); margin-top: 2px; }
+  .p .desc { font-size: 13.5px; color: var(--wtf-text-secondary); line-height: 1.5; margin: 10px 0 0; }
+  .p .notes { font-family: var(--wtf-font-mono); font-size: 10.5px; letter-spacing: .06em; color: var(--wtf-text-muted); margin-top: 10px; text-transform: uppercase; }
+  .p .badge { display: inline-block; font-family: var(--wtf-font-mono); font-size: 9.5px; letter-spacing: .1em; text-transform: uppercase; background: var(--wtf-wine-700); color: #f7ece9; padding: 2px 8px; border-radius: 999px; margin-top: 10px; }
+
+  /* inventory */
+  .inv { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+  .inv h3 { font-family: var(--wtf-font-mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--wtf-text-muted); margin: 0 0 10px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { font-family: var(--wtf-font-mono); font-size: 12px; letter-spacing: .04em; padding: 6px 12px; border: 1px solid var(--wtf-border); border-radius: 999px; }
+
+  /* superseded */
+  .sup { background: var(--wtf-bg-raised); border: 1px solid var(--wtf-hairline); border-radius: var(--wtf-radius-lg); padding: 24px 28px; }
+  .sup ul { margin: 0; padding-left: 0; list-style: none; }
+  .sup li { font-size: 14px; line-height: 1.6; padding: 8px 0; border-bottom: 1px solid var(--wtf-hairline); }
+  .sup li:last-child { border-bottom: 0; }
+  .sup s { color: var(--wtf-text-muted); }
+  .sup b { color: var(--wtf-wine-700); }
+
+  @media (max-width: 760px) {
+    .typegrid, .prods, .inv, .src { grid-template-columns: 1fr; }
+    .logos { grid-template-columns: 1fr; }
+    .mast h1 { font-size: 38px; }
+  }
+</style></head>
+<body>
+  <div class="mast">
+    <div class="in">
+      <img src="../assets/logos/wtf-wordmark-white.png" alt="WHAT THE FUME" />
+      <div class="eyebrow">Design System V1 · 정리 현황</div>
+      <h1>이식된 브랜드 자료 정리 현황</h1>
+      <div class="sub">Feel it? Fume it. — 2026.07</div>
+    </div>
+  </div>
+
+  <div class="wrap">
+
+    <!-- 1. SOURCES -->
+    <section>
+      <div class="sh"><span class="no">01</span><h2>Ingested Sources</h2><span class="kr">이식한 원본 자료</span></div>
+      <div class="src">
+        <ul>
+          <li><span class="tick">✓</span><span><b>WTF Brand Bible (PDF)</b>포지셔닝·보이스·프레임워크·패키징 언어. 2025.10 초기 개발본 (프로덕션 미채택, 참조용).</span></li>
+          <li><span class="tick">✓</span><span><b>공식 로고 PNG × 9</b>워드마크 / WTF 모노그램 / 말풍선 마크 (wine·white·white-on-wine).</span></li>
+          <li><span class="tick">✓</span><span><b>상품 설명 리스트 (PDF)</b>디퓨저 3종 + 향수 5종, 향·노트·가격·세일즈 포인트.</span></li>
+        </ul>
+        <ul>
+          <li><span class="tick">✓</span><span><b>DIN Condensed Bold · Forevs Medium</b>메인/서브 영문 폰트 파일 (self-hosted .ttf).</span></li>
+          <li><span class="tick">✓</span><span><b>SUIT × 6 · Noto Sans KR × 5</b>한글 폰트 파일 (self-hosted .otf 웨이트).</span></li>
+          <li><span class="tick">✓</span><span><b>Primary Color 지정</b>공식 브랜드 컬러 <b style="color:var(--wtf-wine-700)">#7c1836</b> 확정.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 2. COLOR -->
+    <section>
+      <div class="sh"><span class="no">02</span><h2>Color</h2><span class="kr">단일 프라이머리 · 웜 뉴트럴</span></div>
+      <div class="colorrow">
+        <div class="primary">
+          <div class="lab">Primary · Signature Oxblood</div>
+          <div>
+            <div class="hex">#7C1836</div>
+            <div class="role">--wtf-wine-700 · CTA / 대형 면 / 강조</div>
+          </div>
+        </div>
+        <div class="neu">
+          <div style="background:#000000;color:#fff">BLACK 000</div>
+          <div style="background:#474747;color:#fff">GRAY 600</div>
+          <div style="background:#9e9e9e;color:#000">GRAY 400</div>
+          <div style="background:#e3e3e3;color:#000">GRAY 200</div>
+          <div style="background:#ffffff;color:#000">WHITE FFF</div>
+        </div>
+      </div>
+      <p class="note-line"><b>#7C1836 + 화이트 + 블랙, 3색이 전부.</b> 웜 뉴트럴(아이보리·웜 그레이) 미사용. <b>Secondary·Accent 컬러 없음.</b> 중간 그레이는 블랙의 밝기 단계(무채색)로만 사용. Blush·Slate는 legacy(미사용).</p>
+    </section>
+
+    <!-- 3. TYPE -->
+    <section>
+      <div class="sh"><span class="no">03</span><h2>Typography</h2><span class="kr">메인 DIN · 서브 Forevs · 한글 SUIT/Noto</span></div>
+      <div class="typegrid">
+        <div class="tcard">
+          <div class="role">Main · Display & Labels</div>
+          <div class="name">DIN Condensed Bold</div>
+          <p class="spec-din">Don't say it.<br />Spray it.</p>
+        </div>
+        <div class="tcard">
+          <div class="role">Secondary · Editorial</div>
+          <div class="name">Forevs Medium</div>
+          <p class="spec-forevs">A new language of emotion.</p>
+        </div>
+        <div class="tcard">
+          <div class="role">Body / UI · KR + EN</div>
+          <div class="name">SUIT + Noto Sans KR</div>
+          <p class="spec-suit">좋은 냄새보다 정확한 상황을 만듭니다.
+            <span class="w"><span>300</span><span>400</span><span>500</span><span>600</span><span>700</span><span>900</span></span>
+          </p>
+        </div>
+        <div class="tcard">
+          <div class="role">Label / Caps · 씬네임·가격</div>
+          <div class="name">DIN Condensed Bold · UPPERCASE</div>
+          <p class="spec-label">"DO NOT DISTURB" · 84,000</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. LOGO -->
+    <section>
+      <div class="sh"><span class="no">04</span><h2>Logo System</h2><span class="kr">워드마크 · 모노그램 · 말풍선</span></div>
+      <div class="logos">
+        <div class="lcol">
+          <div class="lbox paper big"><img src="../assets/logos/wtf-wordmark-wine.png" alt="wordmark" /></div>
+          <div class="lcap">Wordmark</div>
+        </div>
+        <div class="lcol">
+          <div class="lbox paper"><img src="../assets/logos/wtf-monogram-wine.png" alt="monogram" /></div>
+          <div class="lcap">Monogram</div>
+        </div>
+        <div class="lcol">
+          <div class="lbox wine"><img src="../assets/logos/wtf-bubble-white.png" alt="bubble mark" /></div>
+          <div class="lcap">Bubble mark</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PRODUCTS -->
+    <section>
+      <div class="sh"><span class="no">05</span><h2>Product Catalog</h2><span class="kr">8 씬 · 감정을 이름으로</span></div>
+
+      <div class="lineband">Diffuser <span class="meta">200ML · 부향률 25% · 8mm 리드스틱 · 58,000원</span></div>
+      <div class="prods">
+        <div class="p">
+          <div class="top"><span class="scene">"Guests Are Coming"</span><span class="price">58,000</span></div>
+          <div class="kr">손님이 온다</div>
+          <p class="desc">맑고 산뜻한 플로럴에 은은한 봉숭아·깨끗한 우디. 손님 도착 10분 전.</p>
+          <span class="badge">디퓨저 베스트셀러</span>
+        </div>
+        <div class="p">
+          <div class="top"><span class="scene">"First Date Prep"</span><span class="price">58,000</span></div>
+          <div class="kr">첫 데이트 준비중</div>
+          <p class="desc">산뜻한 시트러스에 부드러운 파우더리 플로럴. 옷은 골랐고, 시간은 다가오고.</p>
+          <span class="badge">브랜드 공간 향</span>
+        </div>
+        <div class="p">
+          <div class="top"><span class="scene">"Do Not Disturb"</span><span class="price">58,000</span></div>
+          <div class="kr">방해금지</div>
+          <p class="desc">은은한 달콤함 위 포근한 우디·머스크. 방 문은 잠갔고, 휴대폰은 무음.</p>
+          <span class="badge">갤러리아 명품관 1위</span>
+        </div>
+      </div>
+
+      <div class="lineband">Extrait de Parfum <span class="meta">50ML · 부향률 30% · 7–8시간 · 84,000원</span></div>
+      <div class="prods">
+        <div class="p">
+          <div class="top"><span class="scene">"Ex's Wedding Invite"</span><span class="price">84,000</span></div>
+          <div class="kr">전 애인의 청첩장</div>
+          <p class="desc">샤프란·트러플의 깊이에 패출리·모스. 흔들리지 않은 쪽에 가까워 보이고 싶을 때.</p>
+          <div class="notes">Top Saffron · Mid Truffle, Floral · Base Patchouli, Moss</div>
+        </div>
+        <div class="p">
+          <div class="top"><span class="scene">"Everyone's Crush"</span><span class="price">84,000</span></div>
+          <div class="kr">모두의 짝사랑</div>
+          <p class="desc">포근한 무화과에 바닐라·통카빈의 부드러운 달콤함. 나한테만 친절한 것 같은 사람.</p>
+          <div class="notes">Top Fig, Bergamot · Mid Myrrh, Rosewood · Base Vanilla, Tonka</div>
+        </div>
+        <div class="p">
+          <div class="top"><span class="scene">"Be My Muse"</span><span class="price">84,000</span></div>
+          <div class="kr">나의 뮤즈가 되어줘</div>
+          <p class="desc">싱그러운 복숭아·플로럴 위 스웨이드·샌달우드. 자꾸 보게 되는 사람.</p>
+          <div class="notes">Top Lemon, Peach · Mid Jasmine, Osmanthus · Base Suede, Sandalwood</div>
+          <span class="badge">향수 판매 1위 · 여성 선호 1위</span>
+        </div>
+        <div class="p">
+          <div class="top"><span class="scene">"Do Not Disturb"</span><span class="price">84,000</span></div>
+          <div class="kr">방해금지 (EDP)</div>
+          <p class="desc">라즈베리·핑크페퍼의 은근한 달콤함, 앰버·머스크의 포근한 잔향.</p>
+          <div class="notes">Top Raspberry, Pink Pepper · Mid Rose, Cypress · Base Amber, Musk</div>
+          <span class="badge">향수 판매 2위</span>
+        </div>
+      </div>
+      <p class="note-line">※ "Guests Are Coming"은 향수 버전(84,000)도 있으며, 탑노트 선명함 우선 설계로 지속 약 2–3시간 · 외국인 판매 1위.</p>
+    </section>
+
+    <!-- 6. INVENTORY -->
+    <section>
+      <div class="sh"><span class="no">06</span><h2>System Inventory</h2><span class="kr">컴포넌트 · UI 킷 · 템플릿</span></div>
+      <div class="inv">
+        <div>
+          <h3>Components (12)</h3>
+          <div class="chips">
+            <span class="chip">Button</span><span class="chip">Tag</span><span class="chip">Card</span>
+            <span class="chip">Input</span><span class="chip">Eyebrow</span><span class="chip">Navbar</span>
+            <span class="chip">ProductCard</span><span class="chip">ScentNote</span><span class="chip">ScentPyramid</span>
+            <span class="chip">StoryBlock</span><span class="chip">QuoteHero</span><span class="chip">Marquee</span>
+          </div>
+          <h3 style="margin-top:22px">Foundation Cards (23)</h3>
+          <div class="chips">
+            <span class="chip">Brand · 5</span><span class="chip">Colors · 5</span><span class="chip">Type · 5</span>
+            <span class="chip">Spacing · 3</span><span class="chip">Components · 4</span><span class="chip">Storefront · 1</span>
+          </div>
+        </div>
+        <div>
+          <h3>UI Kit</h3>
+          <div class="chips"><span class="chip">Storefront — Home → Product → Cart</span></div>
+          <h3 style="margin-top:22px">Templates (고정 캔버스)</h3>
+          <div class="chips">
+            <span class="chip">IG Post 1080²</span><span class="chip">Poster 1080×1350</span><span class="chip">Story 1080×1920</span>
+          </div>
+          <h3 style="margin-top:22px">Guidelines</h3>
+          <div class="chips">
+            <span class="chip">README.md</span><span class="chip">brand-story.md</span><span class="chip">product-catalog.md</span><span class="chip">SKILL.md</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. SUPERSEDED -->
+    <section>
+      <div class="sh"><span class="no">07</span><h2>Not Used / Superseded</h2><span class="kr">미채택 · 대체됨</span></div>
+      <div class="sup">
+        <ul>
+          <li><s>Secondary Color</s> — <b>미사용</b>. 브랜드는 단일 프라이머리 체계.</li>
+          <li><s>Accent Color</s> — <b>미사용</b>. 쿨 액센트 없음 (Slate는 legacy).</li>
+          <li><s>Fraunces / Pretendard / Space Mono</s> — 초기 빌드 추정치. <b>DIN·Forevs·SUIT·Noto</b>로 대체 완료.</li>
+          <li>Brand Bible 전체 — 프로덕션 미채택. 스토리·보이스·폰트·패키징 언어만 참조로 계승.</li>
+        </ul>
+      </div>
+    </section>
+
+  </div>
+</body></html>

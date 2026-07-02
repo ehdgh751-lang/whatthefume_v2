@@ -1,0 +1,13 @@
+/* =====================================================================
+   WHAT THE FUME — Design System · styles.css (entry point)
+   Consumers link this ONE file. It only @imports; no rules live here.
+   Order matters: fonts → tokens → base → components.
+   ===================================================================== */
+
+@import url("./tokens/fonts.css");
+@import url("./tokens/colors.css");
+@import url("./tokens/typography.css");
+@import url("./tokens/spacing.css");
+@import url("./tokens/effects.css");
+@import url("./styles/base.css");
+@import url("./styles/components.css");

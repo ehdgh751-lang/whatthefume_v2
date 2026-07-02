@@ -1,0 +1,221 @@
+/* =====================================================================
+   WHAT THE FUME — components.css
+   Framework-free component classes built on the tokens. Prefix: .wtf-
+   These mirror the React components in /components.
+   ===================================================================== */
+
+/* ---------------------------------------------------------------------
+   BUTTON
+   --------------------------------------------------------------------- */
+.wtf-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: var(--wtf-space-2);
+  font-family: var(--wtf-font-sans);
+  font-size: var(--wtf-text-sm);
+  font-weight: var(--wtf-weight-semibold);
+  letter-spacing: var(--wtf-tracking-wide);
+  line-height: 1;
+  padding: 0 var(--wtf-space-6);
+  height: 2.875rem;            /* md */
+  border-radius: var(--wtf-radius-pill);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background-color var(--wtf-duration-base) var(--wtf-ease-standard),
+              color var(--wtf-duration-base) var(--wtf-ease-standard),
+              border-color var(--wtf-duration-base) var(--wtf-ease-standard),
+              transform var(--wtf-duration-fast) var(--wtf-ease-standard),
+              box-shadow var(--wtf-duration-base) var(--wtf-ease-standard);
+}
+.wtf-btn:active { transform: translateY(1px); }
+.wtf-btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+
+/* variants */
+.wtf-btn--primary { background: var(--wtf-smoke-900); color: var(--wtf-text-inverse); }
+.wtf-btn--primary:hover { background: var(--wtf-smoke-700); }
+
+.wtf-btn--wine { background: var(--wtf-wine-700); color: var(--wtf-text-on-wine); }
+.wtf-btn--wine:hover { background: var(--wtf-wine-800); box-shadow: var(--wtf-shadow-wine); }
+
+.wtf-btn--outline { background: transparent; color: var(--wtf-text); border-color: var(--wtf-border-ink); }
+.wtf-btn--outline:hover { background: var(--wtf-smoke-900); color: var(--wtf-text-inverse); }
+
+.wtf-btn--ghost { background: transparent; color: var(--wtf-text); }
+.wtf-btn--ghost:hover { background: var(--wtf-bg-sunken); }
+
+/* sizes */
+.wtf-btn--sm { height: 2.25rem; font-size: var(--wtf-text-caption); padding: 0 var(--wtf-space-4); }
+.wtf-btn--lg { height: 3.5rem; font-size: var(--wtf-text-base); padding: 0 var(--wtf-space-10); }
+.wtf-btn--block { display: flex; width: 100%; }
+
+/* ---------------------------------------------------------------------
+   TAG / BADGE — the situational label
+   --------------------------------------------------------------------- */
+.wtf-tag {
+  display: inline-flex; align-items: center; gap: var(--wtf-space-2);
+  font-family: var(--wtf-font-mono);
+  font-size: var(--wtf-text-overline);
+  letter-spacing: var(--wtf-tracking-wider);
+  text-transform: uppercase;
+  padding: 0.35em 0.7em;
+  border-radius: var(--wtf-radius-sm);
+  border: 1px solid var(--wtf-border-strong);
+  color: var(--wtf-text-secondary);
+  background: var(--wtf-bg-raised);
+}
+.wtf-tag--solid  { background: var(--wtf-smoke-900); color: var(--wtf-smoke-50); border-color: transparent; }
+.wtf-tag--wine  { background: var(--wtf-wine-700); color: #ffffff; border-color: transparent; }
+.wtf-tag--blush   { background: #ffffff; color: #000000; border-color: var(--wtf-border); } /* legacy alias → neutral */
+.wtf-tag--bracket::before { content: "["; opacity: 0.5; }
+.wtf-tag--bracket::after  { content: "]"; opacity: 0.5; }
+
+/* status dot */
+.wtf-dot { width: 0.5em; height: 0.5em; border-radius: 999px; background: currentColor; }
+.wtf-dot--success { color: var(--wtf-success); }
+.wtf-dot--warning { color: var(--wtf-warning); }
+.wtf-dot--danger  { color: var(--wtf-danger); }
+
+/* ---------------------------------------------------------------------
+   CARD
+   --------------------------------------------------------------------- */
+.wtf-card {
+  background: var(--wtf-bg-raised);
+  border: 1px solid var(--wtf-border);
+  border-radius: var(--wtf-radius-lg);
+  padding: var(--wtf-space-6);
+  transition: box-shadow var(--wtf-duration-slow) var(--wtf-ease-standard),
+              transform var(--wtf-duration-slow) var(--wtf-ease-standard),
+              border-color var(--wtf-duration-slow) var(--wtf-ease-standard);
+}
+.wtf-card--hover:hover { box-shadow: var(--wtf-shadow-lg); transform: translateY(-3px); border-color: var(--wtf-border-strong); }
+
+/* ---------------------------------------------------------------------
+   PRODUCT CARD — scene name + type + price + notes
+   --------------------------------------------------------------------- */
+.wtf-product {
+  display: flex; flex-direction: column;
+  background: var(--wtf-bg-raised);
+  border: 1px solid var(--wtf-border);
+  border-radius: var(--wtf-radius-lg);
+  overflow: hidden;
+  transition: box-shadow var(--wtf-duration-slow) var(--wtf-ease-standard),
+              transform var(--wtf-duration-slow) var(--wtf-ease-standard);
+}
+.wtf-product:hover { box-shadow: var(--wtf-shadow-lg); transform: translateY(-4px); }
+.wtf-product__media {
+  aspect-ratio: 4 / 5;
+  background: var(--wtf-gradient-paper);
+  position: relative;
+  display: grid; place-items: center;
+  overflow: hidden;
+}
+.wtf-product__media img { width: 100%; height: 100%; object-fit: cover; }
+.wtf-product__rank {
+  position: absolute; top: var(--wtf-space-3); left: var(--wtf-space-3);
+}
+.wtf-product__body { padding: var(--wtf-space-5); display: flex; flex-direction: column; gap: var(--wtf-space-2); flex: 1; }
+.wtf-product__type { font-family: var(--wtf-font-mono); font-size: var(--wtf-text-overline); letter-spacing: var(--wtf-tracking-wider); text-transform: uppercase; color: var(--wtf-text-muted); }
+.wtf-product__name {
+  font-family: var(--wtf-font-mono);
+  font-weight: 700; text-transform: uppercase;
+  letter-spacing: var(--wtf-tracking-wide);
+  font-size: var(--wtf-text-base);
+  color: var(--wtf-text);
+}
+.wtf-product__notes { font-size: var(--wtf-text-sm); color: var(--wtf-text-secondary); }
+.wtf-product__foot { margin-top: auto; padding-top: var(--wtf-space-3); display: flex; align-items: baseline; justify-content: space-between; }
+.wtf-product__price { font-family: var(--wtf-font-mono); font-size: var(--wtf-text-lg); color: var(--wtf-text); }
+.wtf-product__price small { font-size: var(--wtf-text-caption); color: var(--wtf-text-muted); }
+
+/* ---------------------------------------------------------------------
+   SCENT NOTE pyramid chip
+   --------------------------------------------------------------------- */
+.wtf-note { display: flex; align-items: center; gap: var(--wtf-space-3); padding: var(--wtf-space-3) 0; border-bottom: 1px solid var(--wtf-hairline); }
+.wtf-note__tier { font-family: var(--wtf-font-mono); font-size: var(--wtf-text-overline); letter-spacing: var(--wtf-tracking-wider); text-transform: uppercase; color: var(--wtf-text-muted); width: 4.5rem; flex: none; }
+.wtf-note__name { font-size: var(--wtf-text-base); color: var(--wtf-text); }
+
+/* ---------------------------------------------------------------------
+   INPUT
+   --------------------------------------------------------------------- */
+.wtf-field { display: flex; flex-direction: column; gap: var(--wtf-space-2); }
+.wtf-label { font-family: var(--wtf-font-mono); font-size: var(--wtf-text-overline); letter-spacing: var(--wtf-tracking-wider); text-transform: uppercase; color: var(--wtf-text-secondary); }
+.wtf-input {
+  width: 100%;
+  height: 2.875rem;
+  padding: 0 var(--wtf-space-4);
+  background: var(--wtf-bg-raised);
+  border: 1px solid var(--wtf-border-strong);
+  border-radius: var(--wtf-radius-md);
+  color: var(--wtf-text);
+  font-size: var(--wtf-text-base);
+  transition: border-color var(--wtf-duration-base) var(--wtf-ease-standard),
+              box-shadow var(--wtf-duration-base) var(--wtf-ease-standard);
+}
+.wtf-input::placeholder { color: var(--wtf-text-subtle); }
+.wtf-input:focus { outline: none; border-color: var(--wtf-wine-500); box-shadow: 0 0 0 3px var(--wtf-accent-soft); }
+.wtf-input--invalid { border-color: var(--wtf-danger); }
+.wtf-hint { font-size: var(--wtf-text-caption); color: var(--wtf-text-muted); }
+.wtf-hint--invalid { color: var(--wtf-danger); }
+
+/* ---------------------------------------------------------------------
+   STORY / QUOTE block — editorial
+   --------------------------------------------------------------------- */
+.wtf-quote {
+  font-family: var(--wtf-font-display);
+  font-weight: var(--wtf-weight-regular);
+  font-size: var(--wtf-text-3xl);
+  line-height: var(--wtf-leading-snug);
+  letter-spacing: var(--wtf-tracking-tight);
+  color: var(--wtf-text);
+  max-width: 22ch;
+}
+.wtf-quote--wine { color: var(--wtf-wine-600); }
+
+/* ---------------------------------------------------------------------
+   NAVBAR
+   --------------------------------------------------------------------- */
+.wtf-nav { display: flex; align-items: center; justify-content: space-between; gap: var(--wtf-space-6); height: 4.5rem; }
+.wtf-nav__brand {
+  font-family: var(--wtf-font-sans);
+  font-weight: var(--wtf-weight-bold);
+  letter-spacing: var(--wtf-tracking-tight);
+  font-size: var(--wtf-text-lg);
+  color: var(--wtf-text);
+  text-transform: lowercase;
+}
+.wtf-nav__links { display: flex; gap: var(--wtf-space-6); }
+.wtf-nav__link {
+  font-family: var(--wtf-font-mono);
+  font-size: var(--wtf-text-caption);
+  letter-spacing: var(--wtf-tracking-wide);
+  text-transform: uppercase;
+  color: var(--wtf-text-secondary);
+}
+.wtf-nav__link:hover { color: var(--wtf-text); }
+
+/* ---------------------------------------------------------------------
+   SWATCH (for the showcase / token docs)
+   --------------------------------------------------------------------- */
+.wtf-swatch { border-radius: var(--wtf-radius-md); overflow: hidden; border: 1px solid var(--wtf-hairline); }
+.wtf-swatch__chip { height: 72px; }
+.wtf-swatch__meta { padding: var(--wtf-space-2) var(--wtf-space-3); background: var(--wtf-bg-raised); }
+.wtf-swatch__name { font-size: var(--wtf-text-caption); font-weight: var(--wtf-weight-semibold); }
+.wtf-swatch__hex { font-family: var(--wtf-font-mono); font-size: var(--wtf-text-overline); color: var(--wtf-text-muted); text-transform: uppercase; }
+
+/* ---------------------------------------------------------------------
+   DETAIL-PAGE PATTERNS — quote-mark motif + section rhythm
+   --------------------------------------------------------------------- */
+.wtf-quote-mark {
+  font-family: var(--wtf-font-display);
+  font-size: clamp(5rem, 14vw, 11rem);
+  line-height: 0.7;
+  font-weight: var(--wtf-weight-light);
+  color: var(--wtf-wine-700);
+  display: block;
+}
+.wtf-quote-mark--cream { color: var(--wtf-text-on-wine); }
+
+.wtf-detail-section { padding-block: var(--wtf-space-32); }
+.wtf-detail-section--wine  { background: var(--wtf-bg-wine); color: var(--wtf-text-on-wine); }
+.wtf-detail-section--blush { background: var(--wtf-bg); } /* legacy alias → white */
+.wtf-detail-section--paper { background: var(--wtf-bg); }
+.wtf-detail-section--wine h1, .wtf-detail-section--wine h2, .wtf-detail-section--wine h3 { color: var(--wtf-text-on-wine); }

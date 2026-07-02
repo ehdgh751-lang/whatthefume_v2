@@ -1,0 +1,65 @@
+/* =====================================================================
+   WHAT THE FUME — effects.css
+   Elevation, motion, gradients ("the fume"), blur, z-index.
+   Motion is slow & quiet. Shadows are soft & low. No bounce.
+   ===================================================================== */
+
+:root {
+  /* Elevation */
+  --wtf-shadow-xs:  0 1px 2px rgba(22, 19, 16, 0.06);
+  --wtf-shadow-sm:  0 1px 3px rgba(22, 19, 16, 0.08), 0 1px 2px rgba(22, 19, 16, 0.06);
+  --wtf-shadow-md:  0 4px 12px rgba(22, 19, 16, 0.10), 0 2px 4px rgba(22, 19, 16, 0.06);
+  --wtf-shadow-lg:  0 12px 28px rgba(22, 19, 16, 0.12), 0 4px 8px rgba(22, 19, 16, 0.06);
+  --wtf-shadow-xl:  0 24px 56px rgba(22, 19, 16, 0.16), 0 8px 16px rgba(22, 19, 16, 0.08);
+  --wtf-shadow-wine: 0 12px 32px rgba(124, 24, 54, 0.32);
+  --wtf-shadow-inset: inset 0 1px 2px rgba(22, 19, 16, 0.08);
+
+  /* Motion — durations */
+  --wtf-duration-instant: 80ms; /* @kind other */
+  --wtf-duration-fast:    120ms; /* @kind other */
+  --wtf-duration-base:    200ms; /* @kind other */
+  --wtf-duration-slow:    320ms; /* @kind other */
+  --wtf-duration-slower:  480ms; /* @kind other */
+  --wtf-duration-drift:   900ms; /* @kind other */
+
+  /* Motion — easing (no bounce) */
+  --wtf-ease-standard: cubic-bezier(0.22, 0.61, 0.36, 1); /* @kind other */
+  --wtf-ease-entrance: cubic-bezier(0.16, 1, 0.30, 1); /* @kind other */
+  --wtf-ease-exit:     cubic-bezier(0.4, 0, 1, 1); /* @kind other */
+  --wtf-ease-drift:    cubic-bezier(0.37, 0, 0.63, 1); /* @kind other */
+
+  /* Effects — the "fume" atmosphere (wine-forward) */
+  --wtf-gradient-fume:  linear-gradient(150deg, #000000 0%, #2c0a13 52%, #7c1836 100%); /* @kind color */
+  --wtf-gradient-wine:  linear-gradient(135deg, #a5344f 0%, #7c1836 100%); /* @kind color */
+  --wtf-gradient-blush: linear-gradient(135deg, #ffffff 0%, #ededed 100%); /* @kind color */ /* LEGACY alias → neutral */
+  --wtf-gradient-paper: linear-gradient(180deg, #ffffff 0%, #f4f4f4 100%); /* @kind color */
+  --wtf-gradient-veil:  radial-gradient(120% 120% at 50% 0%, rgba(124,24,54,0.20) 0%, rgba(255,255,255,0) 60%); /* @kind color */
+  --wtf-blur-veil: 16px; /* @kind other */
+
+  /* Z-index */
+  --wtf-z-base:     0; /* @kind other */
+  --wtf-z-raised:   10; /* @kind other */
+  --wtf-z-sticky:   100; /* @kind other */
+  --wtf-z-overlay:  1000; /* @kind other */
+  --wtf-z-modal:    1100; /* @kind other */
+  --wtf-z-toast:    1200; /* @kind other */
+}
+
+/* Dark theme deepens the elevations */
+[data-theme="dark"],
+.wtf-dark {
+  --wtf-gradient-paper: linear-gradient(180deg, #141414 0%, #000000 100%); /* @kind color */
+  --wtf-shadow-md:  0 4px 12px rgba(0,0,0,0.44), 0 2px 4px rgba(0,0,0,0.32);
+  --wtf-shadow-lg:  0 12px 28px rgba(0,0,0,0.52), 0 4px 8px rgba(0,0,0,0.34);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --wtf-duration-instant: 0ms; /* @kind other */
+    --wtf-duration-fast:    0ms; /* @kind other */
+    --wtf-duration-base:    0ms; /* @kind other */
+    --wtf-duration-slow:    0ms; /* @kind other */
+    --wtf-duration-slower:  0ms; /* @kind other */
+    --wtf-duration-drift:   0ms; /* @kind other */
+  }
+}

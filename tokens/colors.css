@@ -1,0 +1,140 @@
+/* =====================================================================
+   WHAT THE FUME — colors.css
+   OFFICIAL palette (brand-owner confirmed): the brand uses ONLY
+     · Primary wine  #7C1836   (--wtf-wine-700)
+     · White         #FFFFFF
+     · Black         #000000
+   NO warm neutrals (no ivory/taupe), NO secondary, NO accent color.
+   Neutral steps below are PURE ACHROMATIC (white ⇄ black) — used for text
+   hierarchy, borders, and fills only. Wine tints/shades exist only as
+   hover/press/soft states of the single brand color.
+   Blush & Slate ramps are LEGACY (kept so old refs resolve) — DO NOT USE.
+   ===================================================================== */
+
+:root {
+  /* ---- 1. CORE PALETTE ---- */
+
+  /* Neutral — PURE achromatic spine (white ⇄ black). No warmth. */
+  --wtf-smoke-0:    #ffffff;
+  --wtf-smoke-50:   #ffffff; /* PAPER — pure white base */
+  --wtf-smoke-100:  #f4f4f4;
+  --wtf-smoke-200:  #e3e3e3;
+  --wtf-smoke-300:  #cccccc;
+  --wtf-smoke-400:  #9e9e9e;
+  --wtf-smoke-500:  #6b6b6b;
+  --wtf-smoke-600:  #474747;
+  --wtf-smoke-700:  #2b2b2b;
+  --wtf-smoke-800:  #141414;
+  --wtf-smoke-900:  #000000; /* INK — pure black */
+  --wtf-smoke-950:  #000000;
+
+  /* Wine — the SINGLE brand color. 700 = #7C1836 is THE brand.
+     Other steps are only hover/press/soft states of that one color. */
+  --wtf-wine-50:    #f9ebee;
+  --wtf-wine-100:   #f1d2da;
+  --wtf-wine-200:   #e2a8b6;
+  --wtf-wine-300:   #cd7c8f;
+  --wtf-wine-400:   #b15068;
+  --wtf-wine-500:   #a5344f;
+  --wtf-wine-600:   #8f2440;
+  --wtf-wine-700:   #7c1836; /* PRIMARY — official brand color */
+  --wtf-wine-800:   #5e1229; /* hover/press shade */
+  --wtf-wine-900:   #2c0a13;
+  --wtf-wine-950:   #1c070d;
+
+  /* Blush — LEGACY, DO NOT USE (kept only so old refs resolve). */
+  --wtf-blush-50:   #faf1ec;
+  --wtf-blush-100:  #f4ddd0;
+  --wtf-blush-200:  #e9c4ac;
+  --wtf-blush-300:  #dcad9b;
+  --wtf-blush-400:  #c88c78;
+  --wtf-blush-500:  #b06f59;
+  --wtf-blush-600:  #8f5645;
+  --wtf-blush-700:  #6d4133;
+  --wtf-blush-800:  #4b2c22;
+  --wtf-blush-900:  #2f1b15;
+
+  /* Slate — LEGACY, DO NOT USE. */
+  --wtf-slate-100:  #dde4ea;
+  --wtf-slate-200:  #c3d0da;
+  --wtf-slate-300:  #b8c4ce;
+  --wtf-slate-500:  #7d92a8;
+  --wtf-slate-700:  #4f6072;
+  --wtf-slate-900:  #2b3641;
+
+  /* Functional hues — status feedback ONLY (not brand colors). */
+  --wtf-green-500:  #3f7d54;
+  --wtf-green-100:  #e0f0e6;
+  --wtf-gold-500:   #a97e17;
+  --wtf-gold-100:   #f4ead1;
+  --wtf-red-500:    #c0352b;
+  --wtf-red-100:    #f6dbd8;
+  --wtf-blue-500:   #2f6076;
+  --wtf-blue-100:   #d8e6ed;
+
+  /* ---- 2. SEMANTIC ---- */
+  --wtf-bg:                 #ffffff;
+  --wtf-bg-raised:          #ffffff;
+  --wtf-bg-sunken:          var(--wtf-smoke-100);
+  --wtf-bg-inverse:         #000000;
+  --wtf-bg-wine:            var(--wtf-wine-700);
+  --wtf-bg-wine-deep:       #000000; /* deep ground = pure black (wine used as accent on it) */
+  --wtf-bg-blush:           #ffffff; /* legacy alias → white */
+  --wtf-overlay:            rgba(0, 0, 0, 0.60);
+
+  --wtf-text:               #000000;
+  --wtf-text-secondary:     var(--wtf-smoke-600);
+  --wtf-text-muted:         var(--wtf-smoke-500);
+  --wtf-text-subtle:        var(--wtf-smoke-400);
+  --wtf-text-inverse:       #ffffff;
+  --wtf-text-on-wine:       #ffffff;
+  --wtf-text-link:          var(--wtf-wine-700);
+
+  --wtf-border:             var(--wtf-smoke-200);
+  --wtf-border-strong:      var(--wtf-smoke-300);
+  --wtf-border-ink:         #000000;
+  --wtf-border-wine:        var(--wtf-wine-700);
+  --wtf-hairline:           rgba(0, 0, 0, 0.12);
+
+  --wtf-brand:              var(--wtf-wine-700);
+  --wtf-accent:             var(--wtf-wine-700);
+  --wtf-accent-hover:       var(--wtf-wine-800);
+  --wtf-accent-soft:        rgba(124, 24, 54, 0.08); /* wine over white, not a pink swatch */
+  --wtf-focus-ring:         var(--wtf-wine-700);
+
+  --wtf-success:            var(--wtf-green-500);
+  --wtf-success-soft:       var(--wtf-green-100);
+  --wtf-warning:            var(--wtf-gold-500);
+  --wtf-warning-soft:       var(--wtf-gold-100);
+  --wtf-danger:             var(--wtf-red-500);
+  --wtf-danger-soft:        var(--wtf-red-100);
+  --wtf-info:               var(--wtf-blue-500);
+  --wtf-info-soft:          var(--wtf-blue-100);
+}
+
+/* DARK — pure black ground, white type, wine accent. (No warm/wine-black.) */
+[data-theme="dark"],
+.wtf-dark {
+  --wtf-bg:             #000000;
+  --wtf-bg-raised:      #141414;
+  --wtf-bg-sunken:      #000000;
+  --wtf-bg-inverse:     #ffffff;
+  --wtf-overlay:        rgba(0, 0, 0, 0.72);
+
+  --wtf-text:           #ffffff;
+  --wtf-text-secondary: rgba(255, 255, 255, 0.72);
+  --wtf-text-muted:     rgba(255, 255, 255, 0.55);
+  --wtf-text-subtle:    rgba(255, 255, 255, 0.38);
+  --wtf-text-inverse:   #000000;
+  --wtf-text-link:      #ffffff;
+
+  --wtf-border:         rgba(255, 255, 255, 0.16);
+  --wtf-border-strong:  rgba(255, 255, 255, 0.28);
+  --wtf-border-ink:     #ffffff;
+  --wtf-hairline:       rgba(255, 255, 255, 0.10);
+
+  --wtf-brand:          #ffffff;
+  --wtf-accent:         var(--wtf-wine-500); /* lighter wine reads on black */
+  --wtf-accent-hover:   var(--wtf-wine-400);
+  --wtf-accent-soft:    rgba(124, 24, 54, 0.28);
+}

@@ -1,0 +1,59 @@
+/* =====================================================================
+   WHAT THE FUME — typography.css
+   OFFICIAL roles (brand-owner confirmed):
+     · Display  — DIN Condensed Bold (main EN). Big, condensed, confident.
+     · Label    — DIN Condensed Bold too: tiny UPPERCASE + tracking for
+                  eyebrows, tags, prices, scene names (the --wtf-font-mono slot).
+     · Secondary— Forevs Medium (editorial accent / emotional lines).
+     · Body/UI  — SUIT + Noto Sans KR (bilingual workhorse).
+   Variable NAMES are unchanged so every card & component keeps resolving;
+   only the faces behind them changed. --wtf-font-mono is now the "label"
+   role (condensed caps), NOT a monospace face.
+   ===================================================================== */
+
+:root {
+  /* Families */
+  --wtf-font-display:   "DIN Condensed Bold", "SUIT", "Noto Sans KR", "Arial Narrow", sans-serif;
+  --wtf-font-secondary: "Forevs Medium", "SUIT", "Noto Sans KR", Georgia, serif;
+  --wtf-font-sans:      "SUIT", "Noto Sans KR", system-ui, -apple-system,
+                        "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  /* Label / caps role (historically "mono"): condensed bold, set UPPERCASE + tracked */
+  --wtf-font-mono:      "DIN Condensed Bold", "SUIT", "Noto Sans KR", "Arial Narrow", sans-serif;
+
+  /* Sizes */
+  --wtf-text-overline: 0.6875rem;
+  --wtf-text-caption:  0.75rem;
+  --wtf-text-sm:       0.875rem;
+  --wtf-text-base:     1rem;
+  --wtf-text-lg:       1.125rem;
+  --wtf-text-xl:       1.375rem;
+  --wtf-text-2xl:      1.75rem;
+  --wtf-text-3xl:      2.25rem;
+  --wtf-text-4xl:      2.75rem;
+  --wtf-text-5xl:      3.5rem;
+  --wtf-text-6xl:      4.5rem;
+  --wtf-text-7xl:      6rem;
+
+  /* Weights */
+  --wtf-weight-light:    300;
+  --wtf-weight-regular:  400;
+  --wtf-weight-medium:   500;
+  --wtf-weight-semibold: 600;
+  --wtf-weight-bold:     700;
+  --wtf-weight-black:    900;
+
+  /* Leading */
+  --wtf-leading-none:    1;
+  --wtf-leading-tight:   1.12;
+  --wtf-leading-snug:    1.28;
+  --wtf-leading-normal:  1.5;
+  --wtf-leading-relaxed: 1.72;
+
+  /* Tracking */
+  --wtf-tracking-tighter: -0.03em;
+  --wtf-tracking-tight:   -0.015em;
+  --wtf-tracking-normal:  0;
+  --wtf-tracking-wide:    0.04em;
+  --wtf-tracking-wider:   0.08em;
+  --wtf-tracking-widest:  0.18em;
+}

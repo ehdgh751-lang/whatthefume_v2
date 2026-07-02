@@ -1,0 +1,27 @@
+<!-- @dsCard group="Colors" viewport="700x160" name="Two moods — Light & Dark" subtitle="Black on white + wine · white on black + wine" -->
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8" />
+<link rel="stylesheet" href="../styles.css" />
+<style>
+  body { margin: 0; padding: 20px; background:#3a3a3a; display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .mood { border-radius: var(--wtf-radius-md); padding: 20px; height: 120px; box-sizing:border-box; display:flex; flex-direction:column; justify-content:space-between; }
+  .light { background:#ffffff; color:#000000; }
+  .dark { background:#000000; color:#ffffff; }
+  .eb { font-family: var(--wtf-font-mono); font-size:10px; letter-spacing:.16em; text-transform:uppercase; }
+  .light .eb { color:#6b6b6b; } .dark .eb { color:rgba(255,255,255,.7); }
+  h3 { margin:0; font-family:var(--wtf-font-secondary); font-weight:500; font-size:28px; }
+  .chip { display:inline-block; font-family:var(--wtf-font-mono); font-size:10px; letter-spacing:.06em; padding:4px 10px; border-radius:999px; }
+  .light .chip { background:#7c1836; color:#ffffff; } .dark .chip { background:#7c1836; color:#ffffff; }
+</style></head>
+<body>
+  <div class="mood light">
+    <span class="eb">Light · White</span>
+    <h3>감정의 새로운 언어</h3>
+    <span class="chip">WINE ACCENT</span>
+  </div>
+  <div class="mood dark">
+    <span class="eb">Dark · Black</span>
+    <h3>A New Language of Emotion</h3>
+    <span class="chip">CAMPAIGN DEFAULT</span>
+  </div>
+</body></html>

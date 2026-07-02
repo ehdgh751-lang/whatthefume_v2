@@ -1,0 +1,503 @@
+{
+  "plugins": [
+    "react",
+    "import"
+  ],
+  "rules": {
+    "react/forbid-elements": [
+      "warn",
+      {
+        "forbid": []
+      }
+    ],
+    "no-restricted-imports": [
+      "warn",
+      {
+        "patterns": [
+          {
+            "group": [
+              "components/commerce/**",
+              "components/core/**",
+              "components/editorial/**",
+              "components/navigation/**",
+              "ui_kits/storefront/**"
+            ],
+            "message": "Import design-system components from 'index.js', not component internals."
+          }
+        ]
+      }
+    ],
+    "no-restricted-syntax": [
+      "warn",
+      {
+        "selector": "Literal[value=/#[0-9a-fA-F]{3,8}\\b/]",
+        "message": "Raw hex color — use a design-system color token via var()."
+      },
+      {
+        "selector": "Literal[value=/\\b\\d+px\\b/]",
+        "message": "Raw px value — use a design-system spacing token via var()."
+      },
+      {
+        "selector": "Literal[value=/font-family\\s*:\\s*(?!['\\\"]?(?:DIN Condensed Bold|Forevs Medium|SUIT|Noto Sans KR))/i]",
+        "message": "Font not provided by the design system. Available: DIN Condensed Bold, Forevs Medium, SUIT, Noto Sans KR."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Button'] > JSXAttribute > JSXIdentifier[name!=/^(?:variant|size|as|block|children|key|ref|className|style|children)$/]",
+        "message": "<Button> doesn't accept that prop. Declared props: variant, size, as, block, children."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Button'] > JSXAttribute[name.name='variant'] > Literal[value!=/^(?:primary|wine|outline|ghost)$/]",
+        "message": "<Button> variant must be one of 'primary' | 'wine' | 'outline' | 'ghost'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Button'] > JSXAttribute[name.name='size'] > Literal[value!=/^(?:sm|md|lg)$/]",
+        "message": "<Button> size must be one of 'sm' | 'md' | 'lg'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Card'] > JSXAttribute > JSXIdentifier[name!=/^(?:hover|as|children|key|ref|className|style|children)$/]",
+        "message": "<Card> doesn't accept that prop. Declared props: hover, as, children."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Eyebrow'] > JSXAttribute > JSXIdentifier[name!=/^(?:as|children|key|ref|className|style|children)$/]",
+        "message": "<Eyebrow> doesn't accept that prop. Declared props: as, children."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Input'] > JSXAttribute > JSXIdentifier[name!=/^(?:label|hint|invalid|key|ref|className|style|children)$/]",
+        "message": "<Input> doesn't accept that prop. Declared props: label, hint, invalid."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Marquee'] > JSXAttribute > JSXIdentifier[name!=/^(?:items|key|ref|className|style|children)$/]",
+        "message": "<Marquee> doesn't accept that prop. Declared props: items."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='NavLink'] > JSXAttribute > JSXIdentifier[name!=/^(?:label|href|key|ref|className|style|children)$/]",
+        "message": "<NavLink> doesn't accept that prop. Declared props: label, href."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='ProductCard'] > JSXAttribute > JSXIdentifier[name!=/^(?:scene|type|notes|price|currency|rank|image|key|ref|className|style|children)$/]",
+        "message": "<ProductCard> doesn't accept that prop. Declared props: scene, type, notes, price, currency, rank, image."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='QuoteHero'] > JSXAttribute > JSXIdentifier[name!=/^(?:scene|copy|image|tone|key|ref|className|style|children)$/]",
+        "message": "<QuoteHero> doesn't accept that prop. Declared props: scene, copy, image, tone."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='QuoteHero'] > JSXAttribute[name.name='tone'] > Literal[value!=/^(?:paper|wine)$/]",
+        "message": "<QuoteHero> tone must be one of 'paper' | 'wine'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='ScentNote'] > JSXAttribute > JSXIdentifier[name!=/^(?:tier|name|key|ref|className|style|children)$/]",
+        "message": "<ScentNote> doesn't accept that prop. Declared props: tier, name."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='StoryBlock'] > JSXAttribute > JSXIdentifier[name!=/^(?:eyebrow|quote|attribution|tone|key|ref|className|style|children)$/]",
+        "message": "<StoryBlock> doesn't accept that prop. Declared props: eyebrow, quote, attribution, tone."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='StoryBlock'] > JSXAttribute[name.name='tone'] > Literal[value!=/^(?:default|wine)$/]",
+        "message": "<StoryBlock> tone must be one of 'default' | 'wine'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Tag'] > JSXAttribute > JSXIdentifier[name!=/^(?:tone|bracket|dot|children|key|ref|className|style|children)$/]",
+        "message": "<Tag> doesn't accept that prop. Declared props: tone, bracket, dot, children."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Tag'] > JSXAttribute[name.name='tone'] > Literal[value!=/^(?:default|solid|wine)$/]",
+        "message": "<Tag> tone must be one of 'default' | 'solid' | 'wine'."
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": [
+        "**/index.js"
+      ],
+      "rules": {
+        "no-restricted-imports": "off"
+      }
+    }
+  ],
+  "x-omelette": {
+    "components": {
+      "Button": {
+        "replaces": []
+      },
+      "Card": {
+        "replaces": []
+      },
+      "Eyebrow": {
+        "replaces": []
+      },
+      "Input": {
+        "replaces": []
+      },
+      "Marquee": {
+        "replaces": []
+      },
+      "NavLink": {
+        "replaces": []
+      },
+      "ProductCard": {
+        "replaces": []
+      },
+      "QuoteHero": {
+        "replaces": []
+      },
+      "ScentNote": {
+        "replaces": []
+      },
+      "StoryBlock": {
+        "replaces": []
+      },
+      "Tag": {
+        "replaces": []
+      }
+    },
+    "tokens": [
+      "--wtf-accent",
+      "--wtf-accent-hover",
+      "--wtf-accent-soft",
+      "--wtf-bg",
+      "--wtf-bg-blush",
+      "--wtf-bg-inverse",
+      "--wtf-bg-raised",
+      "--wtf-bg-sunken",
+      "--wtf-bg-wine",
+      "--wtf-bg-wine-deep",
+      "--wtf-blue-100",
+      "--wtf-blue-500",
+      "--wtf-blur-veil",
+      "--wtf-blush-100",
+      "--wtf-blush-200",
+      "--wtf-blush-300",
+      "--wtf-blush-400",
+      "--wtf-blush-50",
+      "--wtf-blush-500",
+      "--wtf-blush-600",
+      "--wtf-blush-700",
+      "--wtf-blush-800",
+      "--wtf-blush-900",
+      "--wtf-border",
+      "--wtf-border-ink",
+      "--wtf-border-strong",
+      "--wtf-border-wine",
+      "--wtf-brand",
+      "--wtf-container",
+      "--wtf-container-narrow",
+      "--wtf-danger",
+      "--wtf-danger-soft",
+      "--wtf-duration-base",
+      "--wtf-duration-drift",
+      "--wtf-duration-fast",
+      "--wtf-duration-instant",
+      "--wtf-duration-slow",
+      "--wtf-duration-slower",
+      "--wtf-ease-drift",
+      "--wtf-ease-entrance",
+      "--wtf-ease-exit",
+      "--wtf-ease-standard",
+      "--wtf-focus-ring",
+      "--wtf-font-display",
+      "--wtf-font-mono",
+      "--wtf-font-sans",
+      "--wtf-font-secondary",
+      "--wtf-gold-100",
+      "--wtf-gold-500",
+      "--wtf-gradient-blush",
+      "--wtf-gradient-fume",
+      "--wtf-gradient-paper",
+      "--wtf-gradient-veil",
+      "--wtf-gradient-wine",
+      "--wtf-green-100",
+      "--wtf-green-500",
+      "--wtf-gutter",
+      "--wtf-hairline",
+      "--wtf-info",
+      "--wtf-info-soft",
+      "--wtf-leading-none",
+      "--wtf-leading-normal",
+      "--wtf-leading-relaxed",
+      "--wtf-leading-snug",
+      "--wtf-leading-tight",
+      "--wtf-overlay",
+      "--wtf-radius-2xl",
+      "--wtf-radius-lg",
+      "--wtf-radius-md",
+      "--wtf-radius-none",
+      "--wtf-radius-pill",
+      "--wtf-radius-sm",
+      "--wtf-radius-xl",
+      "--wtf-radius-xs",
+      "--wtf-red-100",
+      "--wtf-red-500",
+      "--wtf-shadow-inset",
+      "--wtf-shadow-lg",
+      "--wtf-shadow-md",
+      "--wtf-shadow-sm",
+      "--wtf-shadow-wine",
+      "--wtf-shadow-xl",
+      "--wtf-shadow-xs",
+      "--wtf-slate-100",
+      "--wtf-slate-200",
+      "--wtf-slate-300",
+      "--wtf-slate-500",
+      "--wtf-slate-700",
+      "--wtf-slate-900",
+      "--wtf-smoke-0",
+      "--wtf-smoke-100",
+      "--wtf-smoke-200",
+      "--wtf-smoke-300",
+      "--wtf-smoke-400",
+      "--wtf-smoke-50",
+      "--wtf-smoke-500",
+      "--wtf-smoke-600",
+      "--wtf-smoke-700",
+      "--wtf-smoke-800",
+      "--wtf-smoke-900",
+      "--wtf-smoke-950",
+      "--wtf-space-0",
+      "--wtf-space-1",
+      "--wtf-space-10",
+      "--wtf-space-12",
+      "--wtf-space-16",
+      "--wtf-space-2",
+      "--wtf-space-20",
+      "--wtf-space-24",
+      "--wtf-space-3",
+      "--wtf-space-32",
+      "--wtf-space-4",
+      "--wtf-space-40",
+      "--wtf-space-5",
+      "--wtf-space-6",
+      "--wtf-space-8",
+      "--wtf-success",
+      "--wtf-success-soft",
+      "--wtf-text",
+      "--wtf-text-2xl",
+      "--wtf-text-3xl",
+      "--wtf-text-4xl",
+      "--wtf-text-5xl",
+      "--wtf-text-6xl",
+      "--wtf-text-7xl",
+      "--wtf-text-base",
+      "--wtf-text-caption",
+      "--wtf-text-inverse",
+      "--wtf-text-lg",
+      "--wtf-text-link",
+      "--wtf-text-muted",
+      "--wtf-text-on-wine",
+      "--wtf-text-overline",
+      "--wtf-text-secondary",
+      "--wtf-text-sm",
+      "--wtf-text-subtle",
+      "--wtf-text-xl",
+      "--wtf-tracking-normal",
+      "--wtf-tracking-tight",
+      "--wtf-tracking-tighter",
+      "--wtf-tracking-wide",
+      "--wtf-tracking-wider",
+      "--wtf-tracking-widest",
+      "--wtf-warning",
+      "--wtf-warning-soft",
+      "--wtf-weight-black",
+      "--wtf-weight-bold",
+      "--wtf-weight-light",
+      "--wtf-weight-medium",
+      "--wtf-weight-regular",
+      "--wtf-weight-semibold",
+      "--wtf-wine-100",
+      "--wtf-wine-200",
+      "--wtf-wine-300",
+      "--wtf-wine-400",
+      "--wtf-wine-50",
+      "--wtf-wine-500",
+      "--wtf-wine-600",
+      "--wtf-wine-700",
+      "--wtf-wine-800",
+      "--wtf-wine-900",
+      "--wtf-wine-950",
+      "--wtf-z-base",
+      "--wtf-z-modal",
+      "--wtf-z-overlay",
+      "--wtf-z-raised",
+      "--wtf-z-sticky",
+      "--wtf-z-toast"
+    ],
+    "tokenKinds": {
+      "--wtf-smoke-0": "color",
+      "--wtf-smoke-50": "color",
+      "--wtf-smoke-100": "color",
+      "--wtf-smoke-200": "color",
+      "--wtf-smoke-300": "color",
+      "--wtf-smoke-400": "color",
+      "--wtf-smoke-500": "color",
+      "--wtf-smoke-600": "color",
+      "--wtf-smoke-700": "color",
+      "--wtf-smoke-800": "color",
+      "--wtf-smoke-900": "color",
+      "--wtf-smoke-950": "color",
+      "--wtf-wine-50": "color",
+      "--wtf-wine-100": "color",
+      "--wtf-wine-200": "color",
+      "--wtf-wine-300": "color",
+      "--wtf-wine-400": "color",
+      "--wtf-wine-500": "color",
+      "--wtf-wine-600": "color",
+      "--wtf-wine-700": "color",
+      "--wtf-wine-800": "color",
+      "--wtf-wine-900": "color",
+      "--wtf-wine-950": "color",
+      "--wtf-blush-50": "color",
+      "--wtf-blush-100": "color",
+      "--wtf-blush-200": "color",
+      "--wtf-blush-300": "color",
+      "--wtf-blush-400": "color",
+      "--wtf-blush-500": "color",
+      "--wtf-blush-600": "color",
+      "--wtf-blush-700": "color",
+      "--wtf-blush-800": "color",
+      "--wtf-blush-900": "color",
+      "--wtf-slate-100": "color",
+      "--wtf-slate-200": "color",
+      "--wtf-slate-300": "color",
+      "--wtf-slate-500": "color",
+      "--wtf-slate-700": "color",
+      "--wtf-slate-900": "color",
+      "--wtf-green-500": "color",
+      "--wtf-green-100": "color",
+      "--wtf-gold-500": "color",
+      "--wtf-gold-100": "color",
+      "--wtf-red-500": "color",
+      "--wtf-red-100": "color",
+      "--wtf-blue-500": "color",
+      "--wtf-blue-100": "color",
+      "--wtf-bg": "color",
+      "--wtf-bg-raised": "color",
+      "--wtf-bg-sunken": "color",
+      "--wtf-bg-inverse": "color",
+      "--wtf-bg-wine": "color",
+      "--wtf-bg-wine-deep": "color",
+      "--wtf-bg-blush": "color",
+      "--wtf-overlay": "color",
+      "--wtf-text": "font",
+      "--wtf-text-secondary": "font",
+      "--wtf-text-muted": "font",
+      "--wtf-text-subtle": "font",
+      "--wtf-text-inverse": "font",
+      "--wtf-text-on-wine": "font",
+      "--wtf-text-link": "font",
+      "--wtf-border": "color",
+      "--wtf-border-strong": "color",
+      "--wtf-border-ink": "color",
+      "--wtf-border-wine": "color",
+      "--wtf-hairline": "color",
+      "--wtf-brand": "color",
+      "--wtf-accent": "color",
+      "--wtf-accent-hover": "color",
+      "--wtf-accent-soft": "color",
+      "--wtf-focus-ring": "color",
+      "--wtf-success": "color",
+      "--wtf-success-soft": "color",
+      "--wtf-warning": "color",
+      "--wtf-warning-soft": "color",
+      "--wtf-danger": "color",
+      "--wtf-danger-soft": "color",
+      "--wtf-info": "color",
+      "--wtf-info-soft": "color",
+      "--wtf-font-display": "font",
+      "--wtf-font-secondary": "font",
+      "--wtf-font-sans": "font",
+      "--wtf-font-mono": "font",
+      "--wtf-text-overline": "font",
+      "--wtf-text-caption": "font",
+      "--wtf-text-sm": "font",
+      "--wtf-text-base": "font",
+      "--wtf-text-lg": "font",
+      "--wtf-text-xl": "font",
+      "--wtf-text-2xl": "font",
+      "--wtf-text-3xl": "font",
+      "--wtf-text-4xl": "font",
+      "--wtf-text-5xl": "font",
+      "--wtf-text-6xl": "font",
+      "--wtf-text-7xl": "font",
+      "--wtf-weight-light": "font",
+      "--wtf-weight-regular": "font",
+      "--wtf-weight-medium": "font",
+      "--wtf-weight-semibold": "font",
+      "--wtf-weight-bold": "font",
+      "--wtf-weight-black": "font",
+      "--wtf-leading-none": "font",
+      "--wtf-leading-tight": "font",
+      "--wtf-leading-snug": "font",
+      "--wtf-leading-normal": "font",
+      "--wtf-leading-relaxed": "font",
+      "--wtf-tracking-tighter": "font",
+      "--wtf-tracking-tight": "font",
+      "--wtf-tracking-normal": "font",
+      "--wtf-tracking-wide": "font",
+      "--wtf-tracking-wider": "font",
+      "--wtf-tracking-widest": "font",
+      "--wtf-space-0": "spacing",
+      "--wtf-space-1": "spacing",
+      "--wtf-space-2": "spacing",
+      "--wtf-space-3": "spacing",
+      "--wtf-space-4": "spacing",
+      "--wtf-space-5": "spacing",
+      "--wtf-space-6": "spacing",
+      "--wtf-space-8": "spacing",
+      "--wtf-space-10": "spacing",
+      "--wtf-space-12": "spacing",
+      "--wtf-space-16": "spacing",
+      "--wtf-space-20": "spacing",
+      "--wtf-space-24": "spacing",
+      "--wtf-space-32": "spacing",
+      "--wtf-space-40": "spacing",
+      "--wtf-container": "spacing",
+      "--wtf-container-narrow": "spacing",
+      "--wtf-gutter": "color",
+      "--wtf-radius-none": "radius",
+      "--wtf-radius-xs": "radius",
+      "--wtf-radius-sm": "radius",
+      "--wtf-radius-md": "radius",
+      "--wtf-radius-lg": "radius",
+      "--wtf-radius-xl": "radius",
+      "--wtf-radius-2xl": "radius",
+      "--wtf-radius-pill": "radius",
+      "--wtf-shadow-xs": "shadow",
+      "--wtf-shadow-sm": "shadow",
+      "--wtf-shadow-md": "shadow",
+      "--wtf-shadow-lg": "shadow",
+      "--wtf-shadow-xl": "shadow",
+      "--wtf-shadow-wine": "shadow",
+      "--wtf-shadow-inset": "shadow",
+      "--wtf-duration-instant": "other",
+      "--wtf-duration-fast": "other",
+      "--wtf-duration-base": "other",
+      "--wtf-duration-slow": "other",
+      "--wtf-duration-slower": "other",
+      "--wtf-duration-drift": "other",
+      "--wtf-ease-standard": "other",
+      "--wtf-ease-entrance": "other",
+      "--wtf-ease-exit": "other",
+      "--wtf-ease-drift": "other",
+      "--wtf-gradient-fume": "color",
+      "--wtf-gradient-wine": "color",
+      "--wtf-gradient-blush": "color",
+      "--wtf-gradient-paper": "color",
+      "--wtf-gradient-veil": "color",
+      "--wtf-blur-veil": "other",
+      "--wtf-z-base": "other",
+      "--wtf-z-raised": "other",
+      "--wtf-z-sticky": "other",
+      "--wtf-z-overlay": "other",
+      "--wtf-z-modal": "other",
+      "--wtf-z-toast": "other"
+    },
+    "fontFamilies": [
+      "DIN Condensed Bold",
+      "Forevs Medium",
+      "Noto Sans KR",
+      "SUIT"
+    ]
+  }
+}

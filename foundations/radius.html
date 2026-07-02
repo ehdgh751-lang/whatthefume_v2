@@ -1,0 +1,22 @@
+<!-- @dsCard group="Spacing" viewport="700x150" name="Radius" subtitle="Restraint: sm 4 / md 8 default. xl+ special." -->
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8" />
+<link rel="stylesheet" href="../styles.css" />
+<style>
+  body { margin: 0; background: var(--wtf-bg); padding: 22px 26px; }
+  .row { display:flex; gap:20px; align-items:flex-end; }
+  .cell { display:flex; flex-direction:column; align-items:center; gap:8px; }
+  .box { width:72px; height:60px; background: var(--wtf-smoke-200); border:1px solid var(--wtf-smoke-400); }
+  .tok { font-family:var(--wtf-font-mono); font-size:9px; color:var(--wtf-text-muted); letter-spacing:.04em; }
+</style></head>
+<body>
+  <div class="row">
+    <div class="cell"><div class="box" style="border-radius:2px"></div><span class="tok">xs · 2</span></div>
+    <div class="cell"><div class="box" style="border-radius:4px"></div><span class="tok">sm · 4</span></div>
+    <div class="cell"><div class="box" style="border-radius:8px"></div><span class="tok">md · 8</span></div>
+    <div class="cell"><div class="box" style="border-radius:12px"></div><span class="tok">lg · 12</span></div>
+    <div class="cell"><div class="box" style="border-radius:20px"></div><span class="tok">xl · 20</span></div>
+    <div class="cell"><div class="box" style="border-radius:28px"></div><span class="tok">2xl · 28</span></div>
+    <div class="cell"><div class="box" style="border-radius:999px;width:60px"></div><span class="tok">pill</span></div>
+  </div>
+</body></html>
